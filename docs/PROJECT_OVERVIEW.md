@@ -19,3 +19,6 @@ it, and produces source-grounded explanations rather than trusting a language mo
 CVE lookup, known exploitation status (including unknown), concept retrieval, structured evidence,
 source-linked answers, comparison, history, and a bounded tool loop. Runs without a paid key in
 evidence-only demo mode. No scanning or exploitation features. No promises of production security.
+
+## Final expansion
+Add CVE discovery, a forty-passage curated corpus, a 45-query retrieval evaluation, expanded adversarial tests, a restricted public demo, and Docker runtime validation when an engine is available.

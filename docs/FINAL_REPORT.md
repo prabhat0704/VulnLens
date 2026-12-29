@@ -52,3 +52,16 @@ No AWS deployment or comprehensive evaluation of factual correctness is claimed.
 ## Next steps
 Collect a held-out labeled query set, review factual claims manually, quantify latency and costs,
 expand the curated corpus, and add authentication before external deployment.
+
+## Expanded verification
+The corpus now contains 40 manually curated passages; the evaluation contains 45 hand-authored
+queries (40 relevant, five unrelated). On Windows the lexical baseline measured top-1 hit 0.625,
+recall@3 0.775, precision@3 0.275 and mean query latency 0.26 ms; semantic measured 0.825,
+0.950, 0.333 and 7.14 ms. Both abstained on all five unrelated queries. These results are not an
+independent benchmark; retrieval ranking misses remain. 23 pytest tests and nine subtests passed.
+Live discovery with SQL injection, CWE-89, HIGH severity returned HTTP 200 and three records
+from 2493 matching records at the time of testing. The public demo AppTest rendered with zero
+exceptions and returned RCE evidence. Live lookup and Gemini lookup tool verification passed
+again. Docker execution and public hosting are not validated until separately tested.
+
+Full dashboard AppTest against a local FastAPI backend also found Apache CVEs with zero exceptions. A live Gemini request returned HTTP 200, invoking search_knowledge and discover_cves and returning three CVE evidence records.

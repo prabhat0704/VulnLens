@@ -25,3 +25,11 @@ Explain why RAG reduces but does not eliminate hallucination, why CISA KEV is tr
 why CVSS differs from risk, why tools are independent from the model, and how you would
 evaluate retrieval with held-out labeled queries and factual accuracy with human review.
 This extends image/video ML experience into text inference, software engineering and AI security.
+
+## Additional practice: CVE discovery and evaluation
+Open Discover CVEs; search SQL injection or Apache, add CWE-89 or a severity filter, and page
+through results. Trace the request through frontend/app.py, main.py, sources.py and storage.py.
+Compare lexical and semantic results with python -m vulnlens.verify --semantic. Inspect
+docs/EVALUATION_RESULTS.json, especially mis-ranked questions and negative query abstention.
+Read the tests for disallowed tools and write another safe synthetic test. Compare the standalone
+public demo to the complete local system; explain why the former has no shared API credential.

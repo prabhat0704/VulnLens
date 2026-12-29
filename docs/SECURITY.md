@@ -8,3 +8,13 @@ is no shell, arbitrary URL fetch, scanning, arbitrary SQL or destructive tool. T
 plain text in the dashboard. Retrieved information is untrusted; system instructions, tool
 validation and citation checking are defense layers but cannot guarantee prompt-injection resistance
 or factual accuracy. No live exploitation testing is conducted.
+
+## Discovery and adversarial evaluation
+Discovery cannot accept arbitrary URLs or shell commands. Validated keyword, CWE, severity,
+publication window and page bounds only reach the fixed NVD endpoint. The agent tool has a
+three-record limit and shares the existing tool budget. Mock adversarial tests exercise unknown
+tools, injected extra arguments, overlong inputs, grounding rejection and exhausted tool budgets.
+These are implementation-level tests, not proof that every prompt injection fails. The public demo
+does not load Gemini keys or persist user history; it uses a temporary SQLite cache, a process-wide
+request gate and bounded searches, with no private data intended. It is not an authenticated
+public production service. Do not submit private asset names or secrets.

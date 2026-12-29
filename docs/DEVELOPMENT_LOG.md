@@ -22,3 +22,13 @@
   Gemini answer displayed with zero exceptions.
 - Phase 16: Windows CPU semantic retrieval verified (ten-query evaluation), and full live
   semantic + Gemini + NVD/CISA agent request passed with four evidence items.
+
+- Phase 17 plan: expand curated evidence, introduce bounded NVD discovery, extend retrieval and security evaluation, prepare a restricted public demonstration, verify Docker where available, and publish only tested source.
+- Phase 18: added paginated NVD discovery with bounded filters, SQLite search cache and normalized
+  records; extended Gemini tool allowlist with three-record discovery.
+- Phase 19: ran the 45-query retrieval evaluation; recorded actual results and abstention.
+- Phase 20: 23 automated tests passed; added adversarial mock tests and broader invalid input tests.
+- Phase 21: implemented isolated evidence-only Streamlit public demo. AppTest passed RCE search.
+  Added Docker healthcheck and persistent model cache; runtime verification remains pending.
+
+- Dashboard discovery: verified against a local FastAPI demo backend, zero AppTest exceptions. Live Gemini discovery function call also verified, returning three CVE records.

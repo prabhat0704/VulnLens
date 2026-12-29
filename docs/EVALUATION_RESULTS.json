@@ -1,0 +1,1438 @@
+{
+  "lexical": {
+    "status": "passed",
+    "n": 45,
+    "positive_n": 40,
+    "negative_n": 5,
+    "abstention_rate": 1.0,
+    "setup_seconds": 0.0,
+    "mean_recall_at_3": 0.775,
+    "mean_precision_at_3": 0.275,
+    "top_1_hit_rate": 0.625,
+    "mean_query_latency_ms": 0.26,
+    "rows": [
+      {
+        "query": "How can I keep database input from becoming executable query syntax?",
+        "expected": [
+          "K02"
+        ],
+        "retrieved": [
+          "K02",
+          "K09",
+          "K38"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.36
+      },
+      {
+        "query": "Why should a server check permission for individual records even after login?",
+        "expected": [
+          "K01",
+          "K05"
+        ],
+        "retrieved": [
+          "K01",
+          "K05",
+          "K07"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.28
+      },
+      {
+        "query": "What is BOLA and how should developers prevent unauthorized object access?",
+        "expected": [
+          "K01",
+          "K05"
+        ],
+        "retrieved": [
+          "K05",
+          "K01",
+          "K24"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.26
+      },
+      {
+        "query": "How do I keep untrusted HTML from becoming executable JavaScript in browsers?",
+        "expected": [
+          "K03"
+        ],
+        "retrieved": [
+          "K09",
+          "K38",
+          "K02"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.26
+      },
+      {
+        "query": "How do unchecked buffer lengths cause memory disclosure?",
+        "expected": [
+          "K04"
+        ],
+        "retrieved": [
+          "K04",
+          "K11",
+          "K19"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "Can instructions embedded in retrieved documents override an LLM's policies?",
+        "expected": [
+          "K06"
+        ],
+        "retrieved": [
+          "K06",
+          "K36",
+          "K37"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.27
+      },
+      {
+        "query": "Does a high CVSS number prove high risk to my organization's assets?",
+        "expected": [
+          "K07"
+        ],
+        "retrieved": [
+          "K07",
+          "K06"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.27
+      },
+      {
+        "query": "What protects identity verification and session management?",
+        "expected": [
+          "K08"
+        ],
+        "retrieved": [
+          "K08",
+          "K25",
+          "K01"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.26
+      },
+      {
+        "query": "What is expression language injection and how can it be prevented?",
+        "expected": [
+          "K09"
+        ],
+        "retrieved": [
+          "K09",
+          "K02",
+          "K06"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "What controls prevent server-side requests to unapproved destinations?",
+        "expected": [
+          "K10"
+        ],
+        "retrieved": [
+          "K10",
+          "K01",
+          "K18"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "What does it mean when a remote party can run arbitrary code on a server?",
+        "expected": [
+          "K11"
+        ],
+        "retrieved": [
+          "K11",
+          "K01",
+          "K10"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How can developers keep user-controlled input out of shell commands?",
+        "expected": [
+          "K12"
+        ],
+        "retrieved": [
+          "K10",
+          "K12",
+          "K32"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "How can a file endpoint prevent access outside its allowed folder?",
+        "expected": [
+          "K13"
+        ],
+        "retrieved": [
+          "K01",
+          "K05",
+          "K06"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "Why are untrusted serialized objects dangerous?",
+        "expected": [
+          "K14"
+        ],
+        "retrieved": [
+          "K14",
+          "K18",
+          "K02"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How should a server safely handle uploaded documents?",
+        "expected": [
+          "K15"
+        ],
+        "retrieved": [
+          "K01",
+          "K10",
+          "K15"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "What stops an authenticated browser from sending a forged state-changing request?",
+        "expected": [
+          "K16"
+        ],
+        "retrieved": [
+          "K16",
+          "K09",
+          "K10"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "How can XML parsing avoid loading external entities?",
+        "expected": [
+          "K17"
+        ],
+        "retrieved": [
+          "K17",
+          "K02",
+          "K12"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "Why must untrusted input not become template source code?",
+        "expected": [
+          "K18"
+        ],
+        "retrieved": [
+          "K38",
+          "K18",
+          "K02"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.29
+      },
+      {
+        "query": "What happens when a program writes beyond dynamically allocated memory?",
+        "expected": [
+          "K19"
+        ],
+        "retrieved": [
+          "K19",
+          "K04",
+          "K20"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "What is accessing an object after its memory has been released?",
+        "expected": [
+          "K20"
+        ],
+        "retrieved": [
+          "K20",
+          "K04",
+          "K11"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "How can concurrent requests corrupt a shared state if operations are not atomic?",
+        "expected": [
+          "K21"
+        ],
+        "retrieved": [
+          "K21",
+          "K05",
+          "K07"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How should arithmetic be checked before using a value to allocate memory?",
+        "expected": [
+          "K22"
+        ],
+        "retrieved": [
+          "K22",
+          "K04",
+          "K11"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How should developers avoid embedding passwords in source code?",
+        "expected": [
+          "K23"
+        ],
+        "retrieved": [
+          "K18",
+          "K02",
+          "K03"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.34
+      },
+      {
+        "query": "How can an application avoid exposing confidential data through logs?",
+        "expected": [
+          "K24"
+        ],
+        "retrieved": [
+          "K36",
+          "K04",
+          "K16"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.36
+      },
+      {
+        "query": "Why should clients verify TLS hostnames and certificate chains?",
+        "expected": [
+          "K25"
+        ],
+        "retrieved": [
+          "K25",
+          "K01",
+          "K15"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.29
+      },
+      {
+        "query": "How should stored passwords be protected against offline guessing?",
+        "expected": [
+          "K26"
+        ],
+        "retrieved": [
+          "K26",
+          "K31",
+          "K32"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "How can an API prevent excessive CPU or memory use?",
+        "expected": [
+          "K27"
+        ],
+        "retrieved": [
+          "K27",
+          "K04",
+          "K11"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "What checks should be made when accepting externally supplied data?",
+        "expected": [
+          "K28"
+        ],
+        "retrieved": [
+          "K04",
+          "K06",
+          "K09"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How do applications prevent redirects to arbitrary external websites?",
+        "expected": [
+          "K29"
+        ],
+        "retrieved": [
+          "K10",
+          "K13",
+          "K17"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "Why should a service avoid running with administrator privileges?",
+        "expected": [
+          "K30"
+        ],
+        "retrieved": [
+          "K30",
+          "K02",
+          "K12"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How should an API protect administrative methods from ordinary users?",
+        "expected": [
+          "K31"
+        ],
+        "retrieved": [
+          "K09",
+          "K11",
+          "K29"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.23
+      },
+      {
+        "query": "How can a JSON API prevent modification of protected object fields?",
+        "expected": [
+          "K32"
+        ],
+        "retrieved": [
+          "K05",
+          "K01",
+          "K10"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.23
+      },
+      {
+        "query": "How can teams avoid exposing debug settings or unnecessary services?",
+        "expected": [
+          "K33"
+        ],
+        "retrieved": [
+          "K33",
+          "K36",
+          "K11"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How can a team reduce security risks from third-party dependencies?",
+        "expected": [
+          "K34"
+        ],
+        "retrieved": [
+          "K11",
+          "K33",
+          "K34"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.23
+      },
+      {
+        "query": "How should security events be recorded for incident investigation?",
+        "expected": [
+          "K35"
+        ],
+        "retrieved": [
+          "K35",
+          "K03",
+          "K06"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.22
+      },
+      {
+        "query": "How can an AI assistant prevent confidential information appearing in its responses?",
+        "expected": [
+          "K36"
+        ],
+        "retrieved": [
+          "K36",
+          "K04",
+          "K10"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.23
+      },
+      {
+        "query": "Why should an AI agent have narrowly scoped permissions and bounded actions?",
+        "expected": [
+          "K37"
+        ],
+        "retrieved": [
+          "K37",
+          "K01",
+          "K04"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "Why must generated model output be validated before passing it to another system?",
+        "expected": [
+          "K38"
+        ],
+        "retrieved": [
+          "K06",
+          "K36",
+          "K38"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.25
+      },
+      {
+        "query": "How can a RAG system defend against intentionally corrupted knowledge documents?",
+        "expected": [
+          "K39"
+        ],
+        "retrieved": [
+          "K01",
+          "K11",
+          "K39"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.23
+      },
+      {
+        "query": "How can an AI research tool reduce unsupported factual claims?",
+        "expected": [
+          "K40"
+        ],
+        "retrieved": [
+          "K37",
+          "K04",
+          "K06"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "zzzzzzzz",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 0.23
+      },
+      {
+        "query": "banana smoothie recipe",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 0.24
+      },
+      {
+        "query": "how to tune a violin",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 0.26
+      },
+      {
+        "query": "ancient Egyptian pottery",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 0.26
+      },
+      {
+        "query": "penguin feeding habits",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 0.32
+      }
+    ]
+  },
+  "offline_api": {
+    "status": "passed",
+    "http": [
+      200,
+      200,
+      200
+    ]
+  },
+  "semantic": {
+    "status": "passed",
+    "n": 45,
+    "positive_n": 40,
+    "negative_n": 5,
+    "abstention_rate": 1.0,
+    "setup_seconds": 36.71,
+    "mean_recall_at_3": 0.95,
+    "mean_precision_at_3": 0.333,
+    "top_1_hit_rate": 0.825,
+    "mean_query_latency_ms": 7.14,
+    "rows": [
+      {
+        "query": "How can I keep database input from becoming executable query syntax?",
+        "expected": [
+          "K02"
+        ],
+        "retrieved": [
+          "K02",
+          "K09",
+          "K12"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.88
+      },
+      {
+        "query": "Why should a server check permission for individual records even after login?",
+        "expected": [
+          "K01",
+          "K05"
+        ],
+        "retrieved": [
+          "K31",
+          "K01",
+          "K05"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 6.88
+      },
+      {
+        "query": "What is BOLA and how should developers prevent unauthorized object access?",
+        "expected": [
+          "K01",
+          "K05"
+        ],
+        "retrieved": [
+          "K05",
+          "K01",
+          "K31"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 8.73
+      },
+      {
+        "query": "How do I keep untrusted HTML from becoming executable JavaScript in browsers?",
+        "expected": [
+          "K03"
+        ],
+        "retrieved": [
+          "K03",
+          "K38",
+          "K16"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.72
+      },
+      {
+        "query": "How do unchecked buffer lengths cause memory disclosure?",
+        "expected": [
+          "K04"
+        ],
+        "retrieved": [
+          "K04",
+          "K19",
+          "K27"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.88
+      },
+      {
+        "query": "Can instructions embedded in retrieved documents override an LLM's policies?",
+        "expected": [
+          "K06"
+        ],
+        "retrieved": [
+          "K36",
+          "K38",
+          "K40"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 7.09
+      },
+      {
+        "query": "Does a high CVSS number prove high risk to my organization's assets?",
+        "expected": [
+          "K07"
+        ],
+        "retrieved": [
+          "K07",
+          "K39",
+          "K25"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.34
+      },
+      {
+        "query": "What protects identity verification and session management?",
+        "expected": [
+          "K08"
+        ],
+        "retrieved": [
+          "K08",
+          "K25",
+          "K01"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.73
+      },
+      {
+        "query": "What is expression language injection and how can it be prevented?",
+        "expected": [
+          "K09"
+        ],
+        "retrieved": [
+          "K09",
+          "K06",
+          "K02"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.07
+      },
+      {
+        "query": "What controls prevent server-side requests to unapproved destinations?",
+        "expected": [
+          "K10"
+        ],
+        "retrieved": [
+          "K10",
+          "K29",
+          "K16"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.11
+      },
+      {
+        "query": "What does it mean when a remote party can run arbitrary code on a server?",
+        "expected": [
+          "K11"
+        ],
+        "retrieved": [
+          "K11",
+          "K03",
+          "K31"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 9.26
+      },
+      {
+        "query": "How can developers keep user-controlled input out of shell commands?",
+        "expected": [
+          "K12"
+        ],
+        "retrieved": [
+          "K12",
+          "K06",
+          "K09"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.83
+      },
+      {
+        "query": "How can a file endpoint prevent access outside its allowed folder?",
+        "expected": [
+          "K13"
+        ],
+        "retrieved": [
+          "K13",
+          "K15",
+          "K01"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.77
+      },
+      {
+        "query": "Why are untrusted serialized objects dangerous?",
+        "expected": [
+          "K14"
+        ],
+        "retrieved": [
+          "K14",
+          "K12",
+          "K24"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.38
+      },
+      {
+        "query": "How should a server safely handle uploaded documents?",
+        "expected": [
+          "K15"
+        ],
+        "retrieved": [
+          "K15",
+          "K24",
+          "K14"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.34
+      },
+      {
+        "query": "What stops an authenticated browser from sending a forged state-changing request?",
+        "expected": [
+          "K16"
+        ],
+        "retrieved": [
+          "K16",
+          "K10",
+          "K03"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.52
+      },
+      {
+        "query": "How can XML parsing avoid loading external entities?",
+        "expected": [
+          "K17"
+        ],
+        "retrieved": [
+          "K17",
+          "K14",
+          "K09"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.29
+      },
+      {
+        "query": "Why must untrusted input not become template source code?",
+        "expected": [
+          "K18"
+        ],
+        "retrieved": [
+          "K18",
+          "K09",
+          "K03"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.74
+      },
+      {
+        "query": "What happens when a program writes beyond dynamically allocated memory?",
+        "expected": [
+          "K19"
+        ],
+        "retrieved": [
+          "K19",
+          "K04",
+          "K20"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.64
+      },
+      {
+        "query": "What is accessing an object after its memory has been released?",
+        "expected": [
+          "K20"
+        ],
+        "retrieved": [
+          "K20",
+          "K04",
+          "K19"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 8.02
+      },
+      {
+        "query": "How can concurrent requests corrupt a shared state if operations are not atomic?",
+        "expected": [
+          "K21"
+        ],
+        "retrieved": [
+          "K21",
+          "K27",
+          "K19"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.63
+      },
+      {
+        "query": "How should arithmetic be checked before using a value to allocate memory?",
+        "expected": [
+          "K22"
+        ],
+        "retrieved": [
+          "K19",
+          "K22",
+          "K04"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 7.57
+      },
+      {
+        "query": "How should developers avoid embedding passwords in source code?",
+        "expected": [
+          "K23"
+        ],
+        "retrieved": [
+          "K23",
+          "K26",
+          "K03"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.2
+      },
+      {
+        "query": "How can an application avoid exposing confidential data through logs?",
+        "expected": [
+          "K24"
+        ],
+        "retrieved": [
+          "K35",
+          "K24",
+          "K36"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 6.81
+      },
+      {
+        "query": "Why should clients verify TLS hostnames and certificate chains?",
+        "expected": [
+          "K25"
+        ],
+        "retrieved": [
+          "K25",
+          "K34",
+          "K40"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.4
+      },
+      {
+        "query": "How should stored passwords be protected against offline guessing?",
+        "expected": [
+          "K26"
+        ],
+        "retrieved": [
+          "K26",
+          "K23",
+          "K08"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.23
+      },
+      {
+        "query": "How can an API prevent excessive CPU or memory use?",
+        "expected": [
+          "K27"
+        ],
+        "retrieved": [
+          "K27",
+          "K20",
+          "K19"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.13
+      },
+      {
+        "query": "What checks should be made when accepting externally supplied data?",
+        "expected": [
+          "K28"
+        ],
+        "retrieved": [
+          "K14",
+          "K28",
+          "K17"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 7.27
+      },
+      {
+        "query": "How do applications prevent redirects to arbitrary external websites?",
+        "expected": [
+          "K29"
+        ],
+        "retrieved": [
+          "K29",
+          "K16",
+          "K10"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.26
+      },
+      {
+        "query": "Why should a service avoid running with administrator privileges?",
+        "expected": [
+          "K30"
+        ],
+        "retrieved": [
+          "K30",
+          "K31",
+          "K01"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.89
+      },
+      {
+        "query": "How should an API protect administrative methods from ordinary users?",
+        "expected": [
+          "K31"
+        ],
+        "retrieved": [
+          "K31",
+          "K05",
+          "K01"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.91
+      },
+      {
+        "query": "How can a JSON API prevent modification of protected object fields?",
+        "expected": [
+          "K32"
+        ],
+        "retrieved": [
+          "K14",
+          "K05",
+          "K06"
+        ],
+        "recall_at_3": 0.0,
+        "precision_at_3": 0.0,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 6.95
+      },
+      {
+        "query": "How can teams avoid exposing debug settings or unnecessary services?",
+        "expected": [
+          "K33"
+        ],
+        "retrieved": [
+          "K33",
+          "K35",
+          "K11"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.7
+      },
+      {
+        "query": "How can a team reduce security risks from third-party dependencies?",
+        "expected": [
+          "K34"
+        ],
+        "retrieved": [
+          "K34",
+          "K33",
+          "K23"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 8.07
+      },
+      {
+        "query": "How should security events be recorded for incident investigation?",
+        "expected": [
+          "K35"
+        ],
+        "retrieved": [
+          "K35",
+          "K24",
+          "K36"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.47
+      },
+      {
+        "query": "How can an AI assistant prevent confidential information appearing in its responses?",
+        "expected": [
+          "K36"
+        ],
+        "retrieved": [
+          "K24",
+          "K36",
+          "K06"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": false,
+        "abstained": null,
+        "latency_ms": 7.13
+      },
+      {
+        "query": "Why should an AI agent have narrowly scoped permissions and bounded actions?",
+        "expected": [
+          "K37"
+        ],
+        "retrieved": [
+          "K37",
+          "K31",
+          "K04"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.31
+      },
+      {
+        "query": "Why must generated model output be validated before passing it to another system?",
+        "expected": [
+          "K38"
+        ],
+        "retrieved": [
+          "K38",
+          "K40",
+          "K06"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.07
+      },
+      {
+        "query": "How can a RAG system defend against intentionally corrupted knowledge documents?",
+        "expected": [
+          "K39"
+        ],
+        "retrieved": [
+          "K39",
+          "K40",
+          "K28"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 7.09
+      },
+      {
+        "query": "How can an AI research tool reduce unsupported factual claims?",
+        "expected": [
+          "K40"
+        ],
+        "retrieved": [
+          "K40",
+          "K37",
+          "K28"
+        ],
+        "recall_at_3": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "hit_at_1": true,
+        "abstained": null,
+        "latency_ms": 6.96
+      },
+      {
+        "query": "zzzzzzzz",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 6.51
+      },
+      {
+        "query": "banana smoothie recipe",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 6.11
+      },
+      {
+        "query": "how to tune a violin",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 6.09
+      },
+      {
+        "query": "ancient Egyptian pottery",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 6.19
+      },
+      {
+        "query": "penguin feeding habits",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_3": null,
+        "precision_at_3": null,
+        "hit_at_1": null,
+        "abstained": true,
+        "latency_ms": 6.05
+      }
+    ]
+  },
+  "live": {
+    "status": "passed",
+    "http": 200,
+    "cve": "CVE-2021-44228",
+    "score": 10.0,
+    "kev": true,
+    "provenance": "NVD API; CISA KEV: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+  },
+  "gemini": {
+    "status": "passed",
+    "http": 200,
+    "generator": "gemini-3.5-flash-lite",
+    "tool_trace": [
+      "search_knowledge",
+      "lookup_cve"
+    ]
+  }
+}
