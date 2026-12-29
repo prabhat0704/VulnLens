@@ -45,7 +45,7 @@ A missing API key is reported as blocked, not passed.
 The query set is a small illustrative check against ten curated passages, not a held-out benchmark.
 Mocks cannot establish provider compatibility. Citation IDs are validated structurally, not by
 independent semantic entailment. Gemini live generation was verified on Windows using a user-managed API key. Docker
-configuration has not yet been executed.
+runtime verification subsequently passed (see below).
 The MVP is not a production vulnerability scanner or security risk scoring system.
 No AWS deployment or comprehensive evaluation of factual correctness is claimed.
 
@@ -62,6 +62,28 @@ independent benchmark; retrieval ranking misses remain. 23 pytest tests and nine
 Live discovery with SQL injection, CWE-89, HIGH severity returned HTTP 200 and three records
 from 2493 matching records at the time of testing. The public demo AppTest rendered with zero
 exceptions and returned RCE evidence. Live lookup and Gemini lookup tool verification passed
-again. Docker execution and public hosting are not validated until separately tested.
+again. Docker execution was subsequently verified; public hosting remains unverified.
 
 Full dashboard AppTest against a local FastAPI backend also found Apache CVEs with zero exceptions. A live Gemini request returned HTTP 200, invoking search_knowledge and discover_cves and returning three CVE evidence records.
+
+## Docker runtime verification
+
+The user built the Compose services on Windows Docker Desktop (Docker CLI 29.10.2,
+Compose 5.8.1). Their `docker compose ps` screenshot showed `vulnlens-api-1` up and
+healthy on 127.0.0.1:8000 and `vulnlens-dashboard-1` up on 127.0.0.1:8501.
+Direct Docker management API access was denied to the assistant, so container identity
+and status are evidenced by the user-provided output. Independent HTTP checks on the
+running services returned:
+
+| Check | Observed result |
+| --- | --- |
+| API health | HTTP 200; live, semantic, Gemini configured |
+| Streamlit health | HTTP 200, ok |
+| CVE lookup | HTTP 200; CVE-2021-44228, CVSS 10.0, CRITICAL, KEV true |
+| Discovery | HTTP 200; SQL injection/CWE-89, 3 returned of 11,163 matches |
+| Research | HTTP 200; Gemini 3.5 Flash-Lite, semantic, 3 evidence items, search_knowledge, no warnings |
+| History | HTTP 200; one requested record |
+| Invalid CVE | HTTP 422 |
+
+This is a smoke test, not a load test or independent factual-answer benchmark. Public
+Streamlit hosting remains separate from the local containerized deployment.

@@ -29,6 +29,8 @@
 - Phase 19: ran the 45-query retrieval evaluation; recorded actual results and abstention.
 - Phase 20: 23 automated tests passed; added adversarial mock tests and broader invalid input tests.
 - Phase 21: implemented isolated evidence-only Streamlit public demo. AppTest passed RCE search.
-  Added Docker healthcheck and persistent model cache; runtime verification remains pending.
+  Added Docker healthcheck and persistent model cache; runtime verification was pending at that phase.
 
 - Dashboard discovery: verified against a local FastAPI demo backend, zero AppTest exceptions. Live Gemini discovery function call also verified, returning three CVE records.
+
+- Phase 22: user built Docker Compose locally; their status screenshot confirmed API healthy and dashboard up. Independently tested loopback health, live CVE lookup, discovery, semantic Gemini research, history and invalid input rejection. Direct Docker management access was denied, so container status was taken from the user-provided screenshot. Public Streamlit deployment remains pending.
