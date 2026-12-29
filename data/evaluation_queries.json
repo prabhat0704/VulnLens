@@ -1,0 +1,12 @@
+[
+ {"query":"How can I keep database input from becoming executable query syntax?","relevant":["K02"]},
+ {"query":"Why should a server check permission for individual records even after login?","relevant":["K01","K05"]},
+ {"query":"What is BOLA and how should developers prevent unauthorized object access?","relevant":["K05","K01"]},
+ {"query":"How do I keep untrusted HTML from becoming executable JavaScript in browsers?","relevant":["K03"]},
+ {"query":"How do unchecked buffer lengths cause memory disclosure?","relevant":["K04"]},
+ {"query":"Can instructions embedded in retrieved documents override an LLM's policies?","relevant":["K06"]},
+ {"query":"Does a high CVSS number prove high risk to my organization's assets?","relevant":["K07"]},
+ {"query":"What protects identity verification and session management?","relevant":["K08"]},
+ {"query":"What is expression language injection and how can it be prevented?","relevant":["K09"]},
+ {"query":"What controls prevent server-side requests to unapproved destinations?","relevant":["K10"]}
+]
