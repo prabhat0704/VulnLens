@@ -74,10 +74,11 @@ all-MiniLM-L6-v2; FAISS indexes normalized passage vectors in memory. No GPU is 
 The default lexical baseline is intentionally lightweight.
 
 ### Public demonstration
-Deploy `streamlit_app.py` to Streamlit Community Cloud from this repository. This restricted demo
+**[Live public demo](https://vulnlens-prabhat0704.streamlit.app/)** | Hosted on Streamlit Community Cloud from `streamlit_app.py` on `main`. This restricted demo
 uses lexical retrieval and the public NVD/CISA endpoints, with a seven-second process-wide request
 limit, no Gemini key, no shared user history and an ephemeral cache. It is intentionally different
-from the full local AI application. No paid backend is needed.
+from the full local AI application. No paid backend is needed. Public deployment, live CVE lookup,
+keyword discovery, concept retrieval, invalid-input rejection and the request gate were verified.
 
 ### Docker
 Copy .env.example to .env, then `docker compose up --build`. Both services publish only on
