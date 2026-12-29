@@ -58,10 +58,26 @@ class SystemTests(unittest.TestCase):
     def test_kev_failure_is_unknown(self):
         settings=Settings(mode="live",db=self.settings.db)
         def handler(req):
-            if req.url.host=="www.cisa.gov": return httpx.Response(503)
+            if req.url.host in {"www.cisa.gov","raw.githubusercontent.com"}: return httpx.Response(503)
             return httpx.Response(200,json={"vulnerabilities":[{"cve":{"descriptions":[]}}]})
         with httpx.Client(transport=httpx.MockTransport(handler)) as client:
             self.assertIsNone(Sources(settings,Store(settings.db),client).lookup("CVE-2021-44228").kev)
+    def test_kev_official_mirror_fallback(self):
+        settings=Settings(mode="live",db=self.settings.db)
+        calls=[]
+        def handler(req):
+            calls.append(req.url.host)
+            if req.url.host=="www.cisa.gov":
+                return httpx.Response(403)
+            if req.url.host=="raw.githubusercontent.com":
+                return httpx.Response(200,json={"count":1,"vulnerabilities":[{"cveID":"CVE-2021-44228","requiredAction":"Patch"}]})
+            return httpx.Response(200,json={"vulnerabilities":[{"cve":{"id":"CVE-2021-44228","descriptions":[]}}]})
+        with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+            result=Sources(settings,Store(settings.db),client).lookup("CVE-2021-44228")
+            self.assertTrue(result.kev)
+            self.assertIn("raw.githubusercontent.com",result.provenance)
+            self.assertEqual(calls,["services.nvd.nist.gov","www.cisa.gov","raw.githubusercontent.com"])
+
     def test_gemini_tool_loop_mock(self):
         settings=Settings(db=self.settings.db,gemini_key="fake-test-key")
         received=[]
@@ -82,6 +98,17 @@ class SystemTests(unittest.TestCase):
             self.assertEqual(result.generator,settings.gemini_model)
             self.assertEqual(len(received),2)
             self.assertIn("CVE-2021-44228",[e.id for e in result.evidence])
+    def test_no_evidence_rejects_ungrounded_generation(self):
+        settings=Settings(db=self.settings.db,gemini_key="fake-test-key")
+        def handler(req):
+            return httpx.Response(200,json={"candidates":[{"content":{"parts":[{"text":"Unsupported answer without sources."}]}}]})
+        store=Store(settings.db)
+        with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+            a=ResearchAgent(settings,Sources(settings,store),Retriever("lexical"),store,client)
+            result=a.ask("zzzzzzzz")
+            self.assertEqual(result.generator,"evidence-only (no LLM)")
+            self.assertIn("No relevant evidence",result.answer)
+
     def test_invalid_citation_falls_back(self):
         settings=Settings(db=self.settings.db,gemini_key="fake-test-key")
         def handler(req):
