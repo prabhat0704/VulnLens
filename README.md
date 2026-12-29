@@ -55,7 +55,7 @@ Edit your local .env:
 ```dotenv
 VULNLENS_MODE=live
 GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 Create a key at https://aistudio.google.com/apikey; check model availability and billing/quota
 before use. An NVD key is optional. Never commit keys or paste them into shared messages.
@@ -64,6 +64,7 @@ returns evidence rather than pretending to generate an AI answer.
 
 ### Enable semantic RAG
 ```bash
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements-semantic.txt
 ```
 Set `VULNLENS_RETRIEVER=semantic` in .env and restart the backend. The first startup downloads
@@ -86,9 +87,20 @@ Use Swagger UI if quoting differs on Windows.
 
 ## Evaluation
 Run `python -m pip install -r requirements-dev.txt` and `python -m pytest -q`.
-Current run: seven tests passed, including five small top-1 retrieval checks, mocked upstream
-integrations, caching, input validation and tool-call restrictions. Streamlit AppTest also
+Current run: nine tests passed (nine subtests), including mocked upstream integration, caching,
+input validation, official KEV mirror fallback, tool restrictions and rejection of ungrounded output. Streamlit AppTest also
 rendered the dashboard and exercised CVE lookup and research against a local backend.
+Run repeatable verification and retrieval evaluation:
+```bash
+python -m vulnlens.verify
+python -m vulnlens.verify --semantic --live --gemini --output verification.json
+```
+The flags are opt-in; Gemini requires your own key and semantic retrieval requires the optional
+dependencies and model download. Results distinguish passed, failed and blocked checks.
+The lexical baseline achieved recall@3 1.00, precision@3 0.40 and top-1 hit rate 0.90
+on ten hand-authored queries. Dense Sentence Transformers/FAISS retrieval achieved recall@3 1.00,
+precision@3 0.40 and top-1 hit rate 1.00 on the same set. Live NVD and both CISA KEV endpoint/mirror checks passed. Gemini 3.5 Flash-Lite generation
+and a real lookup_cve function call passed on Windows.
 These tests do not establish real-world answer accuracy or robustness. See the final report.
 
 ## Documentation

@@ -2,7 +2,7 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY requirements*.txt ./
 ARG SEMANTIC=false
-RUN if [ "$SEMANTIC" = "true" ]; then pip install --no-cache-dir -r requirements-semantic.txt; else pip install --no-cache-dir -r requirements.txt; fi
+RUN if [ "$SEMANTIC" = "true" ]; then pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r requirements-semantic.txt; else pip install --no-cache-dir -r requirements.txt; fi
 COPY vulnlens ./vulnlens
 COPY frontend ./frontend
 COPY data ./data
