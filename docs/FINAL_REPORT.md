@@ -1,21 +1,54 @@
-# VulnLens MVP report
+# VulnLens verification report
 ## Implementation
 The project implements offline and live-source adapters, JSON normalization, SQLite, a curated
 CWE/OWASP corpus, lexical retrieval, optional Sentence Transformers/FAISS, Gemini REST function
 calling, evidence fallback, FastAPI, Streamlit, Docker configuration and CI.
+
 ## Verified results
-Python 3.12: seven test methods passed (nine subtests), including top-1 lexical ranking for five
-hand-selected queries (5/5), a missing-evidence query, mocked NVD/CISA parsing, cache reuse,
-unknown KEV on failure, mock Gemini function call, invalid citation fallback, and denied tools.
-Streamlit AppTest rendered successfully and showed lookup and research results from a running
-local FastAPI server. Python compilation passed.
-## Interpretation
-These are small implementation checks, not a benchmark or claim of generalization. A mock
-validates our request/response handling but cannot prove provider compatibility.
-## Outstanding verification
-Live NVD/CISA, a real Gemini key, dense embedding model download and FAISS execution, Docker build,
-GitHub-hosted CI, and end-to-end factual evaluation have not been verified in this run.
+- Nine pytest tests passed (nine subtests). Coverage includes mocked source parsing, cache reuse,
+  unknown KEV on failure, official mirror fallback, constrained tool execution and rejection of
+  invalid or absent evidence citations.
+- Streamlit AppTest rendered and exercised lookup and research against a running FastAPI server
+  in the initial implementation. Python compilation passed.
+- Live lookup of CVE-2021-44228 returned HTTP 200, CVSS 10.0 and KEV true. The CISA
+  primary endpoint returned 403 in the test environment; CISA's official GitHub mirror
+  returned a valid catalog. The source provenance records which endpoint was used.
+- Live research API returned HTTP 200 with evidence.
+- Ten hand-authored retrieval questions in data/evaluation_queries.json: lexical top-1 hit
+  rate 0.90, mean recall@3 1.00, mean precision@3 0.40, mean query latency 0.13 ms.
+  Latency is environment-dependent. Precision divides by requested k, including missing slots.
+
+- Dense retrieval with all-MiniLM-L6-v2 and FAISS executed on CPU: top-1 hit rate 1.00,
+  mean recall@3 1.00, mean precision@3 0.40, mean query latency 27.61 ms; first setup
+  (including model download/loading) 36.04 seconds. Same ten queries, not an independent benchmark.
+
+- Windows local validation: nine tests and nine subtests passed; live NVD and primary CISA KEV
+  API confirmed CVE-2021-44228 (HTTP 200, CVSS 10.0, KEV true).
+- Live Gemini 3.5 Flash-Lite agent verification passed (HTTP 200, tool trace: search_knowledge,
+  lookup_cve). An earlier model returned HTTP 404 despite appearing in the listing; changing
+  the configured model resolved the issue without changing the API key.
+
+- Windows end-to-end Streamlit AppTest against a running local FastAPI server passed: zero
+  dashboard exceptions, backend connection, live CVE lookup, and a displayed Gemini answer.
+
+- Windows dense retrieval passed the same ten-query evaluation: top-1 hit rate 1.00,
+  recall@3 1.00, precision@3 0.40, mean query latency 6.62 ms.
+- Combined live FastAPI research request passed with semantic retrieval and Gemini 3.5
+  Flash-Lite: HTTP 200, actual lookup_cve tool call and four evidence items.
+
+## Reproduction
+Run `python -m pytest -q` and `python -m vulnlens.verify`.
+Opt into provider checks with `--live --semantic --gemini --output verification.json`.
+A missing API key is reported as blocked, not passed.
+
+## Interpretation and limitations
+The query set is a small illustrative check against ten curated passages, not a held-out benchmark.
+Mocks cannot establish provider compatibility. Citation IDs are validated structurally, not by
+independent semantic entailment. Gemini live generation was verified on Windows using a user-managed API key. Docker
+configuration has not yet been executed.
+The MVP is not a production vulnerability scanner or security risk scoring system.
+No AWS deployment or comprehensive evaluation of factual correctness is claimed.
+
 ## Next steps
-Collect a held-out labeled query set; compare recall@k and precision@k for both retrieval modes,
-review citations and factual claims manually, quantify latency and costs, expand the curated
-corpus, and add authentication before external deployment.
+Collect a held-out labeled query set, review factual claims manually, quantify latency and costs,
+expand the curated corpus, and add authentication before external deployment.
