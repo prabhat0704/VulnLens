@@ -18,3 +18,14 @@ These are implementation-level tests, not proof that every prompt injection fail
 does not load Gemini keys or persist user history; it uses a temporary SQLite cache, a process-wide
 request gate and bounded searches, with no private data intended. It is not an authenticated
 public production service. Do not submit private asset names or secrets.
+
+## Hosted demonstration
+The public app is available at https://vulnlens-prabhat0704.streamlit.app/. The dedicated `streamlit_app.py` entry point
+instantiates settings with empty Gemini and NVD keys, uses fixed public upstream
+endpoints, lexical retrieval, temporary SQLite, bounded inputs and a process-wide
+request gate. The full local API, shared research history and Gemini tool execution are
+not available to visitors. Invalid CVE input and a rapid repeat request were rejected
+in a live browser smoke test. This gate is per process, not a distributed rate limiter.
+The hosting provider may impose resource limits or sleep the app. No production
+security guarantee is claimed. The user approved Streamlit OAuth access separately;
+review or revoke that integration in GitHub settings if no longer needed.

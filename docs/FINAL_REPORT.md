@@ -62,7 +62,7 @@ independent benchmark; retrieval ranking misses remain. 23 pytest tests and nine
 Live discovery with SQL injection, CWE-89, HIGH severity returned HTTP 200 and three records
 from 2493 matching records at the time of testing. The public demo AppTest rendered with zero
 exceptions and returned RCE evidence. Live lookup and Gemini lookup tool verification passed
-again. Docker execution was subsequently verified; public hosting remains unverified.
+again. Docker execution was subsequently verified; public hosting was subsequently verified (see below).
 
 Full dashboard AppTest against a local FastAPI backend also found Apache CVEs with zero exceptions. A live Gemini request returned HTTP 200, invoking search_knowledge and discover_cves and returning three CVE evidence records.
 
@@ -86,4 +86,27 @@ running services returned:
 | Invalid CVE | HTTP 422 |
 
 This is a smoke test, not a load test or independent factual-answer benchmark. Public
-Streamlit hosting remains separate from the local containerized deployment.
+Streamlit hosting is separate from the local containerized deployment.
+
+## Public demonstration deployment
+
+Live application: [https://vulnlens-prabhat0704.streamlit.app/](https://vulnlens-prabhat0704.streamlit.app/). Streamlit Community Cloud deployed the
+public repository `prabhat0704/VulnLens`, branch `main`, entry point `streamlit_app.py`.
+Public sharing was confirmed enabled. No API credentials were supplied to the hosted app.
+The restricted demo uses lexical retrieval and public NVD/CISA data, a temporary SQLite
+cache, bounded inputs, at most five discovery records and a seven-second process-wide
+request gate. Gemini, dense embeddings, shared research history and the local FastAPI
+server are not exposed by this demo.
+
+| Hosted smoke check | Observed result |
+| --- | --- |
+| Page load | VulnLens restricted public demo rendered |
+| CVE lookup | CVE-2021-44228, CVSS 10.0, CRITICAL, KEV Listed |
+| Discovery | SQL injection, five records of 23,792 matches at test time |
+| Concept search | Remote code execution evidence and MITRE CWE reference |
+| Invalid CVE | Rejected with expected identifier format |
+| Request gate | Rapid repeated lookup rejected with seven-second wait message |
+| Sharing | Make this app public checked |
+
+The checks are a hosted smoke test, not a penetration test or uptime guarantee. The
+full AI application still runs locally with the user-managed Gemini credentials.

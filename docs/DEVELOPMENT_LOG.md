@@ -33,4 +33,6 @@
 
 - Dashboard discovery: verified against a local FastAPI demo backend, zero AppTest exceptions. Live Gemini discovery function call also verified, returning three CVE records.
 
-- Phase 22: user built Docker Compose locally; their status screenshot confirmed API healthy and dashboard up. Independently tested loopback health, live CVE lookup, discovery, semantic Gemini research, history and invalid input rejection. Direct Docker management access was denied, so container status was taken from the user-provided screenshot. Public Streamlit deployment remains pending.
+- Phase 22: user built Docker Compose locally; their status screenshot confirmed API healthy and dashboard up. Independently tested loopback health, live CVE lookup, discovery, semantic Gemini research, history and invalid input rejection. Direct Docker management access was denied, so container status was taken from the user-provided screenshot. Public Streamlit deployment was pending at this phase.
+
+- Phase 23: deployed the restricted public demo to https://vulnlens-prabhat0704.streamlit.app/ using Streamlit Community Cloud. Verified public sharing, CVE lookup, keyword discovery, RCE retrieval, invalid CVE rejection and seven-second request gating. No private Gemini key configured on the hosted demo. Updated README, security guidance and final report; local and hosted views were captured visually, but browser screenshot file export was unavailable.
