@@ -102,7 +102,7 @@ class ResearchAgent:
             if not calls:
                 answer="\n".join(p["text"] for p in parts if "text" in p and not p.get("thought")).strip()
                 citations=set(re.findall(r"\[((?:CVE-\d{4}-\d{4,19})|K\d+)\]",answer))
-                if not answer or (evidence and (not citations or not citations.issubset(evidence))):
+                if not answer or not evidence or not citations or not citations.issubset(evidence):
                     raise ValueError("Missing or invalid citations")
                 return answer
             if len(calls)>budget or round_no==3: raise ValueError("Tool budget exhausted")

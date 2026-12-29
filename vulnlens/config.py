@@ -10,7 +10,7 @@ class Settings:
     retriever: str = "lexical"
     db: str = ".runtime/vulnlens.sqlite"
     gemini_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     nvd_key: str = ""
 
     @classmethod
@@ -20,5 +20,5 @@ class Settings:
         if mode not in {"demo", "live"} or retriever not in {"lexical", "semantic"}:
             raise ValueError("Invalid mode or retriever configuration")
         return cls(mode, retriever, os.getenv("VULNLENS_DB", ".runtime/vulnlens.sqlite"),
-                   os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+                   os.getenv("GEMINI_API_KEY", ""), os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
                    os.getenv("NVD_API_KEY", ""))

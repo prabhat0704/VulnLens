@@ -9,6 +9,7 @@ from .storage import now
 DATA = Path(__file__).resolve().parents[1] / "data"
 NVD = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+KEV_MIRROR = "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
 
 class SourceError(Exception):
     pass
@@ -20,15 +21,31 @@ class Sources:
         self.demo = {r["cve"]:r for r in json.loads((DATA/"demo_cves.json").read_text())}
         self._kev = None
         self._kev_at = 0
+        self._kev_source = None
         self._lock = Lock()
 
     def cisa(self):
         with self._lock:
             if self._kev is None or time.monotonic()-self._kev_at > 3600:
-                response = self.client.get(KEV)
-                response.raise_for_status()
-                self._kev = {v["cveID"]:v for v in response.json()["vulnerabilities"]}
-                self._kev_at = time.monotonic()
+                for endpoint in (KEV, KEV_MIRROR):
+                    try:
+                        response = self.client.get(endpoint)
+                        response.raise_for_status()
+                        data = response.json()
+                        rows = data["vulnerabilities"]
+                        if not isinstance(rows, list) or not rows or (data.get("count") is not None and data["count"] != len(rows)):
+                            raise ValueError("Invalid or incomplete KEV catalog")
+                        catalog = {v["cveID"]: v for v in rows}
+                        if len(catalog) != len(rows) or any(not isinstance(key, str) or not key.startswith("CVE-") for key in catalog):
+                            raise ValueError("Malformed KEV records")
+                        self._kev = catalog
+                        self._kev_source = endpoint
+                        self._kev_at = time.monotonic()
+                        break
+                    except (httpx.HTTPError, ValueError, KeyError, TypeError):
+                        continue
+                else:
+                    raise SourceError("Both CISA KEV endpoints unavailable or invalid.")
             return self._kev
 
     def lookup(self, cve):
@@ -48,6 +65,8 @@ class Sources:
             if not items:
                 raise SourceError("No NVD record found.")
             raw = items[0]["cve"]
+            if raw.get("id", cve) != cve:
+                raise SourceError("NVD returned a different CVE identifier.")
             description = next((x["value"] for x in raw.get("descriptions",[]) if x.get("lang")=="en"), "Description unavailable.")
             score = severity = version = None
             for key in ("cvssMetricV40","cvssMetricV31","cvssMetricV30","cvssMetricV2"):
@@ -73,12 +92,14 @@ class Sources:
                 catalog = self.cisa()
                 kev = cve in catalog
                 if kev: mitigation = catalog[cve].get("requiredAction")
-            except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            except (httpx.HTTPError, ValueError, KeyError, TypeError, SourceError):
                 pass
             result = Vulnerability(cve=cve, description=description, score=score, severity=severity,
                 cvss_version=version,cwes=cwes,affected=list(dict.fromkeys(affected))[:30],
                 references=[x["url"] for x in raw.get("references",[]) if x.get("url","").startswith("https://")][:20],
-                kev=kev,mitigation=mitigation,provenance="NVD API; CISA KEV when available",retrieved_at=now())
+                kev=kev,mitigation=mitigation,
+                provenance="NVD API; " + ("CISA KEV: " + self._kev_source if kev is not None else "CISA KEV unavailable"),
+                retrieved_at=now())
             self.store.put(result)
             return result
         except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
