@@ -83,7 +83,11 @@ from the full local AI application. No paid backend is needed.
 Copy .env.example to .env, then `docker compose up --build`. Both services publish only on
 loopback by default. Enable dense retrieval by setting VULNLENS_DOCKER_SEMANTIC=true and
 VULNLENS_RETRIEVER=semantic in .env, then rebuild; the image is larger.
-Docker configuration is supplied but was not executed in the development environment.
+Docker Compose was built and run on Windows using Docker Desktop. The user supplied
+`docker compose ps` output confirming the API was healthy and the dashboard was running;
+HTTP smoke tests passed for both on loopback, including live semantic retrieval and Gemini.
+To start again: `docker compose up -d`; to stop: `docker compose stop`.
+Use `docker compose up --build -d` after source or dependency changes.
 
 ## API examples
 Discover CVEs with `GET /discover?keyword=SQL%20injection&cwe=CWE-89&severity=HIGH&limit=10`.
