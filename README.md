@@ -1,0 +1,110 @@
+# VulnLens
+**AI-powered vulnerability intelligence and research assistant**
+
+VulnLens consolidates public vulnerability evidence into a single research workflow. It connects
+cybersecurity fundamentals with Python backend development, retrieval-augmented generation (RAG),
+and constrained LLM tool calling. This is a local-first educational prototype, not a scanner,
+automated penetration tester, or production vulnerability management system.
+
+## Features
+- Lookup CVE records via NVD and cross-reference CISA's Known Exploited Vulnerabilities catalog.
+- Inspect severity, affected CPE indicators, weakness identifiers, mitigations and provenance.
+- Search curated, attributed OWASP/MITRE knowledge passages using token overlap or
+  Sentence Transformers + FAISS cosine similarity.
+- Ask research questions and compare up to three explicitly mentioned CVEs.
+- Optional Gemini generation with read-only tool calls and citation-ID validation.
+- Evidence-only mode without a key; offline examples are clearly labeled.
+- SQLite cache and research history, FastAPI OpenAPI docs, Streamlit dashboard and JSON export.
+
+## Architecture
+```mermaid
+flowchart TD
+ U[Streamlit dashboard] --> A[FastAPI]
+ A --> R[Research agent]
+ R --> N[NVD and CISA adapters]
+ R --> V[Lexical or dense retrieval]
+ V --> K[Curated MITRE and OWASP knowledge]
+ N --> S[(SQLite cache)]
+ R --> G[Optional Gemini API]
+ G --> P[Validate and allowlist tool calls]
+ P --> R
+ R --> H[(Research history)]
+ R --> U
+```
+
+## Quick start (Python 3.11 or 3.12)
+Download or clone the repository, open the root directory in VS Code, then:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m uvicorn vulnlens.main:app --host 127.0.0.1 --port 8000
+```
+On Linux/macOS, use `source .venv/bin/activate` and `cp .env.example .env`.
+Open a second terminal, activate the same environment, then:
+```bash
+python -m streamlit run frontend/app.py
+```
+Dashboard: http://localhost:8501. API documentation: http://localhost:8000/docs.
+Try `CVE-2021-44228`, `Explain broken object authorization`, or
+`Compare CVE-2021-44228 and CVE-2014-0160`.
+
+### Enable live data and Gemini
+Edit your local .env:
+```dotenv
+VULNLENS_MODE=live
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.5-flash
+```
+Create a key at https://aistudio.google.com/apikey; check model availability and billing/quota
+before use. An NVD key is optional. Never commit keys or paste them into shared messages.
+Gemini receives your questions and selected public evidence when enabled. Without a key the system
+returns evidence rather than pretending to generate an AI answer.
+
+### Enable semantic RAG
+```bash
+python -m pip install -r requirements-semantic.txt
+```
+Set `VULNLENS_RETRIEVER=semantic` in .env and restart the backend. The first startup downloads
+all-MiniLM-L6-v2; FAISS indexes normalized passage vectors in memory. No GPU is required.
+The default lexical baseline is intentionally lightweight.
+
+### Docker
+Copy .env.example to .env, then `docker compose up --build`. Both services publish only on
+loopback by default. Enable dense retrieval by setting VULNLENS_DOCKER_SEMANTIC=true and
+VULNLENS_RETRIEVER=semantic in .env, then rebuild; the image is larger.
+Docker configuration is supplied but was not executed in the development environment.
+
+## API examples
+```bash
+curl http://localhost:8000/cve/CVE-2021-44228
+curl -X POST http://localhost:8000/ask -H "Content-Type: application/json" -d '{"question":"Explain SQL injection","top_k":3}'
+curl http://localhost:8000/history
+```
+Use Swagger UI if quoting differs on Windows.
+
+## Evaluation
+Run `python -m pip install -r requirements-dev.txt` and `python -m pytest -q`.
+Current run: seven tests passed, including five small top-1 retrieval checks, mocked upstream
+integrations, caching, input validation and tool-call restrictions. Streamlit AppTest also
+rendered the dashboard and exercised CVE lookup and research against a local backend.
+These tests do not establish real-world answer accuracy or robustness. See the final report.
+
+## Documentation
+- [Project overview](docs/PROJECT_OVERVIEW.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [API](docs/API_DOCUMENTATION.md)
+- [Learning guide](docs/LEARNING_GUIDE.md)
+- [Security and limitations](docs/SECURITY.md)
+- [Development log](docs/DEVELOPMENT_LOG.md)
+- [Final report](docs/FINAL_REPORT.md)
+
+## Sources and limitations
+[NVD APIs](https://nvd.nist.gov/developers/vulnerabilities),
+[CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog),
+[MITRE CWE](https://cwe.mitre.org/), [OWASP](https://owasp.org/).
+The local corpus contains original educational paraphrases with links, not a comprehensive mirror.
+NVD data may be incomplete; absence from KEV does not indicate safety. CVSS is not business risk.
+CPE indicators do not by themselves prove that a particular deployment is vulnerable.
+Live data, Gemini credentials and semantic retrieval require external access. No AWS deployment.
