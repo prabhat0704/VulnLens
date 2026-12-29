@@ -1,12 +1,264 @@
 [
- {"query":"How can I keep database input from becoming executable query syntax?","relevant":["K02"]},
- {"query":"Why should a server check permission for individual records even after login?","relevant":["K01","K05"]},
- {"query":"What is BOLA and how should developers prevent unauthorized object access?","relevant":["K05","K01"]},
- {"query":"How do I keep untrusted HTML from becoming executable JavaScript in browsers?","relevant":["K03"]},
- {"query":"How do unchecked buffer lengths cause memory disclosure?","relevant":["K04"]},
- {"query":"Can instructions embedded in retrieved documents override an LLM's policies?","relevant":["K06"]},
- {"query":"Does a high CVSS number prove high risk to my organization's assets?","relevant":["K07"]},
- {"query":"What protects identity verification and session management?","relevant":["K08"]},
- {"query":"What is expression language injection and how can it be prevented?","relevant":["K09"]},
- {"query":"What controls prevent server-side requests to unapproved destinations?","relevant":["K10"]}
+  {
+    "query": "How can I keep database input from becoming executable query syntax?",
+    "relevant": [
+      "K02"
+    ]
+  },
+  {
+    "query": "Why should a server check permission for individual records even after login?",
+    "relevant": [
+      "K01",
+      "K05"
+    ]
+  },
+  {
+    "query": "What is BOLA and how should developers prevent unauthorized object access?",
+    "relevant": [
+      "K05",
+      "K01"
+    ]
+  },
+  {
+    "query": "How do I keep untrusted HTML from becoming executable JavaScript in browsers?",
+    "relevant": [
+      "K03"
+    ]
+  },
+  {
+    "query": "How do unchecked buffer lengths cause memory disclosure?",
+    "relevant": [
+      "K04"
+    ]
+  },
+  {
+    "query": "Can instructions embedded in retrieved documents override an LLM's policies?",
+    "relevant": [
+      "K06"
+    ]
+  },
+  {
+    "query": "Does a high CVSS number prove high risk to my organization's assets?",
+    "relevant": [
+      "K07"
+    ]
+  },
+  {
+    "query": "What protects identity verification and session management?",
+    "relevant": [
+      "K08"
+    ]
+  },
+  {
+    "query": "What is expression language injection and how can it be prevented?",
+    "relevant": [
+      "K09"
+    ]
+  },
+  {
+    "query": "What controls prevent server-side requests to unapproved destinations?",
+    "relevant": [
+      "K10"
+    ]
+  },
+  {
+    "query": "What does it mean when a remote party can run arbitrary code on a server?",
+    "relevant": [
+      "K11"
+    ]
+  },
+  {
+    "query": "How can developers keep user-controlled input out of shell commands?",
+    "relevant": [
+      "K12"
+    ]
+  },
+  {
+    "query": "How can a file endpoint prevent access outside its allowed folder?",
+    "relevant": [
+      "K13"
+    ]
+  },
+  {
+    "query": "Why are untrusted serialized objects dangerous?",
+    "relevant": [
+      "K14"
+    ]
+  },
+  {
+    "query": "How should a server safely handle uploaded documents?",
+    "relevant": [
+      "K15"
+    ]
+  },
+  {
+    "query": "What stops an authenticated browser from sending a forged state-changing request?",
+    "relevant": [
+      "K16"
+    ]
+  },
+  {
+    "query": "How can XML parsing avoid loading external entities?",
+    "relevant": [
+      "K17"
+    ]
+  },
+  {
+    "query": "Why must untrusted input not become template source code?",
+    "relevant": [
+      "K18"
+    ]
+  },
+  {
+    "query": "What happens when a program writes beyond dynamically allocated memory?",
+    "relevant": [
+      "K19"
+    ]
+  },
+  {
+    "query": "What is accessing an object after its memory has been released?",
+    "relevant": [
+      "K20"
+    ]
+  },
+  {
+    "query": "How can concurrent requests corrupt a shared state if operations are not atomic?",
+    "relevant": [
+      "K21"
+    ]
+  },
+  {
+    "query": "How should arithmetic be checked before using a value to allocate memory?",
+    "relevant": [
+      "K22"
+    ]
+  },
+  {
+    "query": "How should developers avoid embedding passwords in source code?",
+    "relevant": [
+      "K23"
+    ]
+  },
+  {
+    "query": "How can an application avoid exposing confidential data through logs?",
+    "relevant": [
+      "K24"
+    ]
+  },
+  {
+    "query": "Why should clients verify TLS hostnames and certificate chains?",
+    "relevant": [
+      "K25"
+    ]
+  },
+  {
+    "query": "How should stored passwords be protected against offline guessing?",
+    "relevant": [
+      "K26"
+    ]
+  },
+  {
+    "query": "How can an API prevent excessive CPU or memory use?",
+    "relevant": [
+      "K27"
+    ]
+  },
+  {
+    "query": "What checks should be made when accepting externally supplied data?",
+    "relevant": [
+      "K28"
+    ]
+  },
+  {
+    "query": "How do applications prevent redirects to arbitrary external websites?",
+    "relevant": [
+      "K29"
+    ]
+  },
+  {
+    "query": "Why should a service avoid running with administrator privileges?",
+    "relevant": [
+      "K30"
+    ]
+  },
+  {
+    "query": "How should an API protect administrative methods from ordinary users?",
+    "relevant": [
+      "K31"
+    ]
+  },
+  {
+    "query": "How can a JSON API prevent modification of protected object fields?",
+    "relevant": [
+      "K32"
+    ]
+  },
+  {
+    "query": "How can teams avoid exposing debug settings or unnecessary services?",
+    "relevant": [
+      "K33"
+    ]
+  },
+  {
+    "query": "How can a team reduce security risks from third-party dependencies?",
+    "relevant": [
+      "K34"
+    ]
+  },
+  {
+    "query": "How should security events be recorded for incident investigation?",
+    "relevant": [
+      "K35"
+    ]
+  },
+  {
+    "query": "How can an AI assistant prevent confidential information appearing in its responses?",
+    "relevant": [
+      "K36"
+    ]
+  },
+  {
+    "query": "Why should an AI agent have narrowly scoped permissions and bounded actions?",
+    "relevant": [
+      "K37"
+    ]
+  },
+  {
+    "query": "Why must generated model output be validated before passing it to another system?",
+    "relevant": [
+      "K38"
+    ]
+  },
+  {
+    "query": "How can a RAG system defend against intentionally corrupted knowledge documents?",
+    "relevant": [
+      "K39"
+    ]
+  },
+  {
+    "query": "How can an AI research tool reduce unsupported factual claims?",
+    "relevant": [
+      "K40"
+    ]
+  },
+  {
+    "query": "zzzzzzzz",
+    "relevant": []
+  },
+  {
+    "query": "banana smoothie recipe",
+    "relevant": []
+  },
+  {
+    "query": "how to tune a violin",
+    "relevant": []
+  },
+  {
+    "query": "ancient Egyptian pottery",
+    "relevant": []
+  },
+  {
+    "query": "penguin feeding habits",
+    "relevant": []
+  }
 ]
