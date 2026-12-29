@@ -19,6 +19,7 @@ class Evidence(BaseModel):
 class Vulnerability(BaseModel):
     cve: str
     description: str
+    published: str | None = None
     score: float | None = None
     severity: str | None = None
     cvss_version: str | None = None
@@ -49,3 +50,11 @@ class Answer(BaseModel):
     generator: str
     retriever: str
     warnings: list[str] = Field(default_factory=list)
+
+class DiscoveryPage(BaseModel):
+    records: list[Vulnerability]
+    total: int
+    offset: int
+    limit: int
+    mode: str
+    note: str

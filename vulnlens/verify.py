@@ -29,16 +29,19 @@ def evaluate(mode):
         expected = set(q["relevant"])
         hit_count = len(expected.intersection(ids))
         rows.append({"query": q["query"], "expected": sorted(expected), "retrieved": ids,
-                     "recall_at_3": hit_count / len(expected),
-                     "precision_at_3": hit_count / 3,
-                     "hit_at_1": bool(ids and ids[0] in expected),
+                     "recall_at_3": hit_count / len(expected) if expected else None,
+                     "precision_at_3": hit_count / 3 if expected else None,
+                     "hit_at_1": bool(ids and ids[0] in expected) if expected else None,
+                     "abstained": not ids if not expected else None,
                      "latency_ms": round((perf_counter() - started)*1000, 2)})
-    n = len(rows)
-    return {"status":"passed","n":n,"setup_seconds":round(setup_seconds,2),
-            "mean_recall_at_3":round(sum(x["recall_at_3"] for x in rows)/n,3),
-            "mean_precision_at_3":round(sum(x["precision_at_3"] for x in rows)/n,3),
-            "top_1_hit_rate":round(sum(x["hit_at_1"] for x in rows)/n,3),
-            "mean_query_latency_ms":round(sum(x["latency_ms"] for x in rows)/n,2),
+    positive=[x for x in rows if x["expected"]]
+    negative=[x for x in rows if not x["expected"]]
+    n = len(positive)
+    return {"status":"passed","n":len(rows),"positive_n":n,"negative_n":len(negative),"abstention_rate":round(sum(x["abstained"] for x in negative)/len(negative),3) if negative else None,"setup_seconds":round(setup_seconds,2),
+            "mean_recall_at_3":round(sum(x["recall_at_3"] for x in positive)/n,3),
+            "mean_precision_at_3":round(sum(x["precision_at_3"] for x in positive)/n,3),
+            "top_1_hit_rate":round(sum(x["hit_at_1"] for x in positive)/n,3),
+            "mean_query_latency_ms":round(sum(x["latency_ms"] for x in rows)/len(rows),2),
             "rows":rows}
 
 def run(args):

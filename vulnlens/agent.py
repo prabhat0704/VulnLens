@@ -15,6 +15,8 @@ scanned or validated a system. KEV absence is not proof a vulnerability has neve
 DECLARATIONS = [
     {"name":"lookup_cve","description":"Retrieve a public vulnerability record by CVE ID.",
      "parameters":{"type":"OBJECT","properties":{"cve":{"type":"STRING"}},"required":["cve"]}},
+    {"name":"discover_cves","description":"Search public CVE descriptions by a short keyword or product. Returns up to three records.",
+     "parameters":{"type":"OBJECT","properties":{"keyword":{"type":"STRING"}},"required":["keyword"]}},
     {"name":"search_knowledge","description":"Retrieve relevant curated security knowledge.",
      "parameters":{"type":"OBJECT","properties":{"query":{"type":"STRING"}},"required":["query"]}}
 ]
@@ -40,6 +42,8 @@ class ResearchAgent:
             return [record_evidence(self.sources.lookup(normalize_cve(args["cve"])))]
         if name == "search_knowledge" and set(args)=={"query"} and isinstance(args["query"],str) and 1<=len(args["query"])<=500:
             return self.retriever.search(args["query"],4)
+        if name == "discover_cves" and set(args)=={"keyword"} and isinstance(args["keyword"],str) and 1<=len(args["keyword"].strip())<=120:
+            return [record_evidence(r) for r in self.sources.discover(keyword=args["keyword"],limit=3).records]
         raise ValueError("Tool or arguments not permitted")
 
     def ask(self, question, top_k=4):
